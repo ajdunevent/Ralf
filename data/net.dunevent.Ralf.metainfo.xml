@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Ralf contributors -->
+<component type="desktop-application">
+  <id>net.dunevent.Ralf</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Ralf</name>
+  <summary>A Roku remote with Private Listening</summary>
+  <developer id="net.dunevent">
+    <name>Ralf contributors</name>
+  </developer>
+
+  <description>
+    <p>
+      Ralf (Roku App for Linux Folks) turns your Linux device into a remote
+      for your Roku, and sends the Roku's sound to your headphones.
+    </p>
+    <ul>
+      <li>The Roku's audio plays on your device and its headphones, Bluetooth included</li>
+      <li>Headphone buttons and media controls: MPRIS support means play, pause, next, and previous reach the Roku</li>
+      <li>A voice search button, on devices that offer it</li>
+      <li>Three customizable favorite-app shortcuts for each Roku</li>
+      <li>Finds Rokus on its own, or add one by IP address</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">net.dunevent.Ralf.desktop</launchable>
+  <provides>
+    <binary>ralf</binary>
+  </provides>
+
+  <url type="homepage">https://dev.dunevent.net/aj/Ralf</url>
+  <url type="bugtracker">https://dev.dunevent.net/aj/Ralf/issues</url>
+  <url type="vcs-browser">https://dev.dunevent.net/aj/Ralf</url>
+  <url type="donation">https://dunevent.net/donate</url>
+  <update_contact>aj@dunevent.net</update_contact>
+
+  <content_rating type="oars-1.1"/>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0a4</color>
+    <color type="primary" scheme_preference="dark">#3d3846</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Saved Roku devices</caption>
+      <image>https://dev.dunevent.net/aj/Ralf/raw/branch/main/data/screenshots/devices.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The remote, with Private Listening on</caption>
+      <image>https://dev.dunevent.net/aj/Ralf/raw/branch/main/data/screenshots/remote.png</image>
+    </screenshot>
+  </screenshots>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-19">
+      <description>
+        <p>The first release.</p>
+        <ul>
+          <li>A Roku remote with a d-pad, playback, power, volume, keyboard, and voice keys</li>
+          <li>Private Listening, with headphone buttons that control the Roku</li>
+          <li>Saved devices, discovery that works behind strict firewalls, and favorite apps</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

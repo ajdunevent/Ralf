@@ -1,0 +1,6 @@
+/target
+result
+result-*
+.direnv/
+# The local list of folders kept out of Nextcloud sync.
+/.no-sync

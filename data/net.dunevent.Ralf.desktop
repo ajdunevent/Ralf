@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Ralf
+GenericName=Roku Remote
+Comment=Roku remote control with Private Listening
+Exec=ralf
+Icon=net.dunevent.Ralf
+Terminal=false
+Categories=GTK;AudioVideo;Utility;
+Keywords=Roku;Remote;TV;Streaming;
+StartupNotify=true
+X-Purism-FormFactor=Workstation;Mobile;

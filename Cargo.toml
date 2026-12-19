@@ -1,0 +1,71 @@
+[package]
+name = "ralf"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Ralf: Roku App for Linux Folks — an adaptive GTK4/Libadwaita Roku remote with Private Listening support"
+
+[dependencies]
+# UI
+gtk = { version = "0.11", package = "gtk4", features = ["v4_8"] }
+adw = { version = "0.9", package = "libadwaita", features = ["v1_6", "gtk_v4_10"] }
+glib = { version = "0.22", features = ["futures"] }
+gio = "0.22"
+
+# Async runtime + networking
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+async-channel = "2"   # bridges tokio-runtime results back to the GTK thread
+socket2 = "0.6"       # explicit IP_MULTICAST_IF control for SSDP discovery
+if-addrs = "0.13"     # enumerate local interfaces for multi-homed multicast
+
+# ECP responses are XML
+quick-xml = { version = "0.36", features = ["serialize"] }
+serde = { version = "1", features = ["derive"] }
+
+# RTP/Opus (private listening audio path) — GStreamer handles receive,
+# jitter buffering, Opus depay/decode (with real PLC), and output as one
+# pipeline. Replaced a hand-rolled stack (raw UDP + audiopus decode +
+# hand-written sequence-gap PLC + an rtrb ring buffer + cpal output) after
+# a long buffer-tuning session that kept trading one artifact for another
+# — GStreamer's rtpjitterbuffer does adaptive, timestamp-based jitter
+# buffering rather than a fixed size guessed by hand, and its Opus/PLC
+# integration is a great deal more battle-tested than something written
+# at 1am. gstreamer-rs is maintained on the same GNOME release cadence as
+# gtk-rs (which this app already depends on for its UI), so this is a
+# more idiomatic fit for a GTK4 app than a second, unrelated audio stack.
+gstreamer = "0.24"
+# Real-time thread priority for the audio pipeline's own streaming
+# threads (listening.rs) — pthread_setschedparam/SCHED_FIFO aren't
+# wrapped by any GStreamer crate, so this is the only way to reach them.
+libc = "0.2"
+gstreamer-app = "0.24"          # AppSrc — feeds raw RTP packets (received
+    # on our own socket, which has to stay ours: it also sources our
+    # outgoing RTCP from the same port, see listening.rs) into the
+    # GStreamer pipeline described above.
+tokio-tungstenite = "0.30"      # ecp-2 websocket (session setup handshake)
+futures-util = "0.3"            # Sink/Stream ext traits for the websocket
+sha1 = "0.11"                   # ecp-2 auth response
+base64 = "0.22"                 # ecp-2 auth response encoding
+serde_json = "1"                # ecp-2 message bodies
+
+# Misc
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-appender = "0.2"
+image = "0.25"   # crops Fave-button app icons to actual square files at
+    # fetch time (icon_cache.rs) — after two failed attempts at making
+    # gtk::Picture/gtk::Button self-constrain to a fixed size via
+    # width_request/hexpand (neither worked, for reasons that weren't
+    # fully diagnosable without a GTK inspector), pre-processing the file
+    # itself sidesteps the question entirely: no widget-level "fit"
+    # computation can report a natural size larger than the file
+    # actually has once it's genuinely square on disk.
+
+[build-dependencies]
+glib-build-tools = "0.22"
+
+[[bin]]
+name = "ralf"
+path = "src/main.rs"

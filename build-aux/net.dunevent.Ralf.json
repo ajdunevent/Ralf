@@ -1,0 +1,48 @@
+{
+    "app-id": "net.dunevent.Ralf",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
+    "command": "ralf",
+    "finish-args": [
+        "--share=network",
+        "--share=ipc",
+        "--socket=wayland",
+        "--socket=fallback-x11",
+        "--socket=pulseaudio",
+        "--own-name=org.mpris.MediaPlayer2.net.dunevent.Ralf",
+        "--device=dri"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin",
+        "build-args": [
+            "--share=network"
+        ],
+        "env": {
+            "CARGO_HOME": "/run/build/ralf/cargo"
+        }
+    },
+    "modules": [
+        {
+            "name": "ralf",
+            "buildsystem": "simple",
+            "build-commands": [
+                "cargo build --release",
+                "install -Dm755 target/release/ralf /app/bin/ralf",
+                "install -Dm644 data/net.dunevent.Ralf.desktop /app/share/applications/net.dunevent.Ralf.desktop",
+                "install -Dm644 data/net.dunevent.Ralf.metainfo.xml /app/share/metainfo/net.dunevent.Ralf.metainfo.xml",
+                "install -Dm644 data/icons/scalable/apps/net.dunevent.Ralf.svg /app/share/icons/hicolor/scalable/apps/net.dunevent.Ralf.svg",
+                "install -Dm644 data/icons/scalable/apps/net.dunevent.Ralf-symbolic.svg /app/share/icons/hicolor/symbolic/apps/net.dunevent.Ralf-symbolic.svg"
+            ],
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": ".."
+                }
+            ]
+        }
+    ]
+}

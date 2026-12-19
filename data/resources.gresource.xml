@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/net/dunevent/Ralf">
+    <file preprocess="xml-stripblanks">icons/scalable/actions/arrow4-left-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/headphones-muted-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/emergency-number-symbolic.svg</file>
+  </gresource>
+</gresources>
