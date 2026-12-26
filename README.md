@@ -43,6 +43,10 @@ Building from source and the technical details are in
 Ralf is an independent project. It is not made, endorsed, or supported
 by Roku.
 
+## AI Disclaimer
+
+This project has relied extensively on AI-assisted development, primarily Anthropic's Claude (various models), under human direction and manual testing.
+
 ## License
 
 Ralf is free software under the GNU General Public License, version 3 or
